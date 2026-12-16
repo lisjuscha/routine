@@ -19,14 +19,16 @@ const AKUT_PROGRAM = BREATH_PROGRAMS.find(p => p.isAkut)!
 export function BreathingPage({ onStart, onAkut }: BreathingPageProps) {
   return (
     <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between px-4 pb-2">
-        <h1 className="text-2xl font-bold">Atmen</h1>
-        <button
-          onClick={onAkut}
-          className="text-xs font-semibold text-blue-400 bg-blue-400/10 rounded-full px-3 py-1"
-        >
-          Akut
-        </button>
+      <div className="px-4 pb-2" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+        <div className="flex items-center justify-between pt-2">
+          <h1 className="text-2xl font-bold">Atmen</h1>
+          <button
+            onClick={onAkut}
+            className="text-xs font-semibold text-blue-400 bg-blue-400/10 rounded-full px-3 py-1"
+          >
+            Akut
+          </button>
+        </div>
       </div>
 
       <div className="flex-1 overflow-y-auto px-4 pb-4 overscroll-contain space-y-3">

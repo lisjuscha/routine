@@ -65,9 +65,9 @@ export default function App() {
   }
 
   return (
-    <div className="fixed inset-0 flex flex-col overflow-hidden bg-[#f2f2f7] dark:bg-black" style={{ paddingTop: 'var(--safe-top)' }}>
+    <div className="fixed inset-0 flex flex-col overflow-hidden bg-[#f2f2f7] dark:bg-black">
       {/* Active tabs */}
-      <main className="flex-1 overflow-y-auto min-h-0 overscroll-contain">
+      <main key={tab} className="flex-1 overflow-y-auto min-h-0 overscroll-contain">
         {tab === 'stretching' && stretchingPage}
         {tab === 'atmen' && (
           <BreathingPage onStart={handleStartBreathing} onAkut={handleAkut} />

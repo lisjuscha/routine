@@ -85,8 +85,11 @@ export function SettingsPage({ settings, onUpdate }: SettingsPageProps) {
 
   return (
     <div className="flex flex-col overflow-x-hidden">
-      <div className="px-4 pb-2">
-        <h1 className="text-2xl font-bold">Einstellungen</h1>
+      <div
+        className="sticky top-0 z-10 bg-[#f2f2f7] dark:bg-black px-4 pb-2"
+        style={{ paddingTop: 'env(safe-area-inset-top)' }}
+      >
+        <h1 className="text-2xl font-bold pt-2">Einstellungen</h1>
       </div>
 
       <div className="px-4 pb-10">
