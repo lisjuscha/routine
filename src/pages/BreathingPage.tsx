@@ -24,7 +24,7 @@ export function BreathingPage({ onStart, onAkut }: BreathingPageProps) {
           <h1 className="text-2xl font-bold">Atmen</h1>
           <button
             onClick={onAkut}
-            className="text-xs font-semibold text-blue-400 bg-blue-400/10 rounded-full px-3 py-1"
+            className="text-xs font-semibold text-[#B58863] bg-[#B58863]/15 rounded-full px-3 py-1"
           >
             Akut
           </button>
@@ -35,15 +35,15 @@ export function BreathingPage({ onStart, onAkut }: BreathingPageProps) {
         {/* Akut large button */}
         <button
           onClick={onAkut}
-          className="w-full bg-blue-600 rounded-2xl p-5 text-left"
+          className="w-full bg-[#B58863] rounded-2xl p-5 text-left"
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xl font-bold">{AKUT_PROGRAM.name}</p>
-              <p className="text-sm text-blue-200 mt-1">{AKUT_PROGRAM.description}</p>
+              <p className="text-xl font-bold text-[#10232A]">{AKUT_PROGRAM.name}</p>
+              <p className="text-sm text-[#10232A]/70 mt-1">{AKUT_PROGRAM.description}</p>
             </div>
             <div className="text-right">
-              <p className="text-2xl font-bold">{formatDuration(AKUT_PROGRAM.totalDurationSec)}</p>
+              <p className="text-2xl font-bold text-[#10232A]">{formatDuration(AKUT_PROGRAM.totalDurationSec)}</p>
             </div>
           </div>
         </button>
@@ -53,15 +53,15 @@ export function BreathingPage({ onStart, onAkut }: BreathingPageProps) {
           <button
             key={program.id}
             onClick={() => onStart(program)}
-            className="w-full bg-white dark:bg-[#1c1c1e] rounded-2xl p-4 text-left flex items-center justify-between"
+            className="w-full bg-[#3D4D55] dark:bg-[#3D4D55] rounded-2xl p-4 text-left flex items-center justify-between"
           >
             <div>
               <p className="text-base font-semibold">{program.name}</p>
               {program.description && (
-                <p className="text-sm text-gray-400 mt-0.5">{program.description}</p>
+                <p className="text-sm text-[#A79E9C] mt-0.5">{program.description}</p>
               )}
             </div>
-            <div className="flex items-center gap-1 text-sm text-gray-400 shrink-0 ml-4">
+            <div className="flex items-center gap-1 text-sm text-[#A79E9C] shrink-0 ml-4">
               <Clock size={14} />
               <span>{formatDuration(program.totalDurationSec)}</span>
             </div>

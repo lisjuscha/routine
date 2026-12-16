@@ -15,7 +15,7 @@ const TABS: { id: AppTab; icon: typeof Activity; label: string }[] = [
 export function BottomNav({ active, onChange }: BottomNavProps) {
   return (
     <nav
-      className="shrink-0 bg-white dark:bg-black border-t border-gray-200 dark:border-[#38383a]"
+      className="shrink-0 bg-[#10232A] border-t border-[#3D4D55]"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       <div className="flex">
@@ -29,8 +29,8 @@ export function BottomNav({ active, onChange }: BottomNavProps) {
               className={[
                 'flex-1 flex flex-col items-center justify-center py-2 gap-0.5 text-[10px] font-medium transition-colors',
                 isActive
-                  ? 'text-[#0a84ff]'
-                  : 'text-gray-400 dark:text-[#8e8e93]',
+                  ? 'text-[#B58863]'
+                  : 'text-[#A79E9C] dark:text-[#A79E9C]',
               ].join(' ')}
             >
               <Icon size={22} strokeWidth={isActive ? 2.5 : 1.8} />

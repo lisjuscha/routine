@@ -115,7 +115,7 @@ export function StretchingPage({
 
         {/* ── Main view: category tiles ── */}
         <div
-          className="absolute inset-0 flex flex-col bg-[#f2f2f7] dark:bg-black transition-transform duration-300 ease-in-out"
+          className="absolute inset-0 flex flex-col bg-[#10232A] dark:bg-[#10232A] transition-transform duration-300 ease-in-out"
           style={{ transform: detailCategory ? 'translateX(-100%)' : 'translateX(0)' }}
         >
           {/* Header */}
@@ -131,11 +131,11 @@ export function StretchingPage({
                   <div key={p.id} className="flex items-center gap-1 shrink-0">
                     <button
                       onClick={() => applyPreset(p)}
-                      className="text-xs font-medium bg-white dark:bg-[#1c1c1e] rounded-full px-3 py-1"
+                      className="text-xs font-medium bg-[#3D4D55] dark:bg-[#3D4D55] rounded-full px-3 py-1"
                     >
                       {p.name}
                     </button>
-                    <button onClick={() => onRemovePreset(p.id)} className="text-gray-500 p-1">
+                    <button onClick={() => onRemovePreset(p.id)} className="text-[#A79E9C] p-1">
                       <Trash2 size={12} />
                     </button>
                   </div>
@@ -150,11 +150,11 @@ export function StretchingPage({
               <button
                 key={cat}
                 onClick={() => setDetailCategory(cat)}
-                className="w-full bg-white dark:bg-[#1c1c1e] rounded-2xl px-4 py-4 flex items-center justify-between"
+                className="w-full bg-[#3D4D55] dark:bg-[#3D4D55] rounded-2xl px-4 py-4 flex items-center justify-between"
               >
                 <div className="text-left">
                   <p className="text-base font-semibold">{cat}</p>
-                  <p className="text-sm text-gray-400 mt-0.5">
+                  <p className="text-sm text-[#A79E9C] mt-0.5">
                     {selectedCount > 0
                       ? `${selectedCount} von ${items.length} ausgewählt`
                       : `${items.length} Übung${items.length !== 1 ? 'en' : ''}`}
@@ -162,18 +162,18 @@ export function StretchingPage({
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {selectedCount > 0 && (
-                    <span className="min-w-[20px] h-5 rounded-full bg-[#0a84ff] text-white text-xs font-bold flex items-center justify-center px-1">
+                    <span className="min-w-[20px] h-5 rounded-full bg-[#B58863] text-[#10232A] text-xs font-bold flex items-center justify-center px-1">
                       {selectedCount}
                     </span>
                   )}
-                  <ChevronRight size={18} className="text-gray-400" />
+                  <ChevronRight size={18} className="text-[#A79E9C]" />
                 </div>
               </button>
             ))}
           </div>
 
           {/* Bottom bar */}
-          <div className="px-4 pb-4 pt-3 space-y-3 bg-[#f2f2f7] dark:bg-black border-t border-gray-200 dark:border-[#38383a]">
+          <div className="px-4 pb-4 pt-3 space-y-3 bg-[#10232A] dark:bg-[#10232A] border-t border-[#3D4D55] dark:border-[#3D4D55]">
             <div className="flex gap-2">
               {(['kurz', 'mittel', 'lang'] as StretchDuration[]).map(d => (
                 <button
@@ -185,8 +185,8 @@ export function StretchingPage({
                   className={[
                     'flex-1 py-2 rounded-xl text-sm font-semibold transition-colors',
                     duration === d
-                      ? 'bg-[#0a84ff] text-white'
-                      : 'bg-white dark:bg-[#1c1c1e] text-[#1c1c1e] dark:text-white',
+                      ? 'bg-[#B58863] text-[#10232A]'
+                      : 'bg-[#3D4D55] text-[#D3C3B9]',
                   ].join(' ')}
                 >
                   {DURATION_LABELS[d]}
@@ -195,11 +195,11 @@ export function StretchingPage({
             </div>
 
             {selected.length > 0 && (
-              <div className="flex items-center justify-between text-xs text-gray-400">
+              <div className="flex items-center justify-between text-xs text-[#A79E9C]">
                 <span>{selected.length} Übungen · {computeEstimate(selected, duration, settings)}</span>
                 <button
                   onClick={() => setShowSavePreset(true)}
-                  className="text-[#0a84ff]"
+                  className="text-[#B58863]"
                 >
                   Als Preset speichern
                 </button>
@@ -209,7 +209,7 @@ export function StretchingPage({
             <button
               onClick={() => onStart(selected, duration)}
               disabled={selected.length === 0}
-              className="w-full py-4 rounded-2xl text-base font-bold bg-[#0a84ff] text-white disabled:opacity-30 transition-opacity"
+              className="w-full py-4 rounded-2xl text-base font-bold bg-[#B58863] text-[#10232A] disabled:opacity-30 transition-opacity"
             >
               Start
             </button>
@@ -218,7 +218,7 @@ export function StretchingPage({
 
         {/* ── Detail view: exercises ── */}
         <div
-          className="absolute inset-0 flex flex-col bg-[#f2f2f7] dark:bg-black transition-transform duration-300 ease-in-out"
+          className="absolute inset-0 flex flex-col bg-[#10232A] dark:bg-[#10232A] transition-transform duration-300 ease-in-out"
           style={{ transform: detailCategory ? 'translateX(0)' : 'translateX(100%)' }}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
@@ -227,7 +227,7 @@ export function StretchingPage({
           <div className="flex items-center px-2 pb-3 gap-1" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
             <button
               onClick={() => setDetailCategory(null)}
-              className="flex items-center gap-0.5 text-[#0a84ff] px-2 py-2"
+              className="flex items-center gap-0.5 text-[#B58863] px-2 py-2"
             >
               <ChevronLeft size={22} />
               <span className="text-base">Zurück</span>
@@ -247,23 +247,23 @@ export function StretchingPage({
                       className={[
                         'flex-1 rounded-2xl px-4 py-3 text-left flex items-center justify-between transition-colors min-h-[56px]',
                         isSelected
-                          ? 'bg-[#0a84ff]/15 dark:bg-[#0a84ff]/20'
-                          : 'bg-white dark:bg-[#1c1c1e]',
+                          ? 'bg-[#B58863]/15 dark:bg-[#B58863]/20'
+                          : 'bg-[#3D4D55] dark:bg-[#3D4D55]',
                       ].join(' ')}
                     >
                       <div>
-                        <p className={`text-base font-medium ${isSelected ? 'text-[#0a84ff]' : ''}`}>{ex.name}</p>
-                        {ex.bilateral && <p className="text-xs text-gray-400 mt-0.5">beide Seiten</p>}
+                        <p className={`text-base font-medium ${isSelected ? 'text-[#B58863]' : ''}`}>{ex.name}</p>
+                        {ex.bilateral && <p className="text-xs text-[#A79E9C] mt-0.5">beide Seiten</p>}
                       </div>
                       {isSelected && (
-                        <div className="w-6 h-6 rounded-full bg-[#0a84ff] flex items-center justify-center shrink-0 ml-3">
-                          <Check size={14} className="text-white" />
+                        <div className="w-6 h-6 rounded-full bg-[#B58863] flex items-center justify-center shrink-0 ml-3">
+                          <Check size={14} className="text-[#10232A]" />
                         </div>
                       )}
                     </button>
                     <button
                       onClick={() => setEditExercise({ ...ex })}
-                      className="w-12 rounded-2xl bg-white dark:bg-[#1c1c1e] flex items-center justify-center text-gray-400"
+                      className="w-12 rounded-2xl bg-[#3D4D55] dark:bg-[#3D4D55] flex items-center justify-center text-[#A79E9C]"
                     >
                       <Pencil size={14} />
                     </button>
@@ -280,7 +280,7 @@ export function StretchingPage({
                 category: detailCategory ?? 'Nacken',
                 isNew: true,
               })}
-              className="flex items-center gap-2 text-sm text-[#0a84ff] py-4 mt-1"
+              className="flex items-center gap-2 text-sm text-[#B58863] py-4 mt-1"
             >
               <Plus size={16} />
               Übung hinzufügen
@@ -293,7 +293,7 @@ export function StretchingPage({
       {editExercise && (
         <div className="fixed inset-0 z-50 flex items-end bg-black/60" onClick={() => setEditExercise(null)}>
           <div
-            className="w-full bg-[#1c1c1e] rounded-t-2xl p-6 pb-10 space-y-4"
+            className="w-full bg-[#3D4D55] rounded-t-2xl p-6 pb-10 space-y-4"
             onClick={e => e.stopPropagation()}
           >
             <h2 className="text-lg font-bold">
@@ -306,12 +306,12 @@ export function StretchingPage({
               onChange={e => setEditExercise(prev => prev ? { ...prev, name: e.target.value } : null)}
               autoFocus
             />
-            <label className="text-sm text-gray-400 flex items-center gap-2">
+            <label className="text-sm text-[#A79E9C] flex items-center gap-2">
               <input
                 type="checkbox"
                 checked={editExercise.bilateral}
                 onChange={e => setEditExercise(prev => prev ? { ...prev, bilateral: e.target.checked } : null)}
-                className="w-5 h-5 accent-[#0a84ff]"
+                className="w-5 h-5 accent-[#B58863]"
               />
               Beide Seiten
             </label>
@@ -334,7 +334,7 @@ export function StretchingPage({
               <button
                 onClick={handleSaveExercise}
                 disabled={!editExercise.name.trim()}
-                className="flex-1 py-3 rounded-2xl bg-[#0a84ff] text-white font-bold disabled:opacity-30"
+                className="flex-1 py-3 rounded-2xl bg-[#B58863] text-[#10232A] font-bold disabled:opacity-30"
               >
                 Speichern
               </button>
@@ -347,7 +347,7 @@ export function StretchingPage({
       {showSavePreset && (
         <div className="fixed inset-0 z-50 flex items-end bg-black/60" onClick={() => setShowSavePreset(false)}>
           <div
-            className="w-full bg-[#1c1c1e] rounded-t-2xl p-6 pb-10 space-y-4"
+            className="w-full bg-[#3D4D55] rounded-t-2xl p-6 pb-10 space-y-4"
             onClick={e => e.stopPropagation()}
           >
             <h2 className="text-lg font-bold">Preset speichern</h2>
@@ -361,7 +361,7 @@ export function StretchingPage({
             <button
               onClick={handleSavePreset}
               disabled={!editPresetName.trim()}
-              className="w-full py-3 rounded-2xl bg-[#0a84ff] text-white font-bold disabled:opacity-30"
+              className="w-full py-3 rounded-2xl bg-[#B58863] text-[#10232A] font-bold disabled:opacity-30"
             >
               Speichern
             </button>

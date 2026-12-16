@@ -14,13 +14,13 @@ interface BreathingTimerScreenProps {
 }
 
 const PHASE_COLORS: Record<string, string> = {
-  in: '#0a84ff',
-  hold: '#5e5ce6',
-  out: '#64d2ff',
+  in: '#B58863',
+  hold: '#D3C3B9',
+  out: '#A79E9C',
   pause: 'rgba(255,255,255,0.3)',
-  text: '#ff9f0a',
+  text: '#D3C3B9',
   rest: 'rgba(255,255,255,0.3)',
-  grounding: '#30d158',
+  grounding: '#D3C3B9',
 }
 
 export function BreathingTimerScreen({ program, settings, onDone, onAbort }: BreathingTimerScreenProps) {
@@ -55,14 +55,14 @@ export function BreathingTimerScreen({ program, settings, onDone, onAbort }: Bre
   const totalProgress = timerState.totalElapsedMs / (program.totalDurationSec * 1000)
   const remainingSec = Math.ceil(timerState.remainingMs / 1000)
   const totalRemainingSec = Math.ceil(timerState.totalRemainingMs / 1000)
-  const ringColor = PHASE_COLORS[phase.type] ?? '#ffffff'
+  const ringColor = PHASE_COLORS[phase.type] ?? '#D3C3B9'
 
   const totalMin = Math.floor(totalRemainingSec / 60)
   const totalSec = totalRemainingSec % 60
   const totalStr = `${totalMin}:${String(totalSec).padStart(2, '0')}`
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-black" style={{ paddingTop: 'var(--safe-top)' }}>
+    <div className="fixed inset-0 z-50 flex flex-col bg-[#10232A]" style={{ paddingTop: 'var(--safe-top)' }}>
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3">
         <div>

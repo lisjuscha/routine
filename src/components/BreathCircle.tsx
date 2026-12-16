@@ -8,9 +8,9 @@ interface BreathCircleProps {
 }
 
 const PHASE_COLORS: Record<string, string> = {
-  in: '#0a84ff',
-  hold: '#5e5ce6',
-  out: '#64d2ff',
+  in: '#B58863',
+  hold: '#D3C3B9',
+  out: '#A79E9C',
   pause: 'rgba(255,255,255,0.15)',
   text: 'rgba(255,255,255,0.1)',
   rest: 'rgba(255,255,255,0.12)',
