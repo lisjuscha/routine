@@ -1,4 +1,4 @@
-const CACHE = 'routine-v4'
+const CACHE = 'routine-v5'
 
 self.addEventListener('install', () => {
   self.skipWaiting()

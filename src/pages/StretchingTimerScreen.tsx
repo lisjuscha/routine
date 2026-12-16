@@ -122,7 +122,7 @@ export function StretchingTimerScreen({ phases, settings, onDone, onAbort }: Str
   const exerciseProgress = `Übung ${phase.exerciseIndex} von ${phase.totalExercises}`
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-[#10232A]" style={{ paddingTop: 'var(--safe-top)' }}>
+    <div className="fixed inset-0 z-50 flex flex-col bg-[#000000]" style={{ paddingTop: 'var(--safe-top)' }}>
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3">
         <button
