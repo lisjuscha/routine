@@ -58,14 +58,14 @@ export default function App() {
 
   if (!data.ready) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center bg-[#10232A]">
-        <p className="text-[#A79E9C] text-sm">Lädt…</p>
+      <div className="fixed inset-0 flex items-center justify-center bg-[var(--bg)]">
+        <p className="text-[var(--muted)] text-sm">Lädt…</p>
       </div>
     )
   }
 
   return (
-    <div className="fixed inset-0 flex flex-col overflow-hidden bg-[#10232A] dark:bg-[#10232A]">
+    <div className="fixed inset-0 flex flex-col overflow-hidden bg-[var(--bg)] dark:bg-[var(--bg)]">
       {/* Active tabs */}
       <main key={tab} className="flex-1 overflow-y-auto min-h-0 overscroll-contain">
         {tab === 'stretching' && stretchingPage}
@@ -141,13 +141,13 @@ interface DoneScreenProps {
 function DoneScreen({ title, lines, onRepeat, repeatLabel, onBack }: DoneScreenProps) {
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#10232A] gap-6"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[var(--bg)] gap-6"
       style={{ paddingTop: 'var(--safe-top)', paddingBottom: 'var(--safe-bottom)' }}
     >
       <div className="text-center">
         <p className="text-4xl font-bold mb-4">{title}</p>
         {lines.map((line, i) => (
-          <p key={i} className="text-[#A79E9C]">{line}</p>
+          <p key={i} className="text-[var(--muted)]">{line}</p>
         ))}
       </div>
       <div className="flex flex-col gap-3 w-full px-8">
@@ -159,7 +159,7 @@ function DoneScreen({ title, lines, onRepeat, repeatLabel, onBack }: DoneScreenP
         </button>
         <button
           onClick={onBack}
-          className="w-full py-4 rounded-2xl bg-white/10 font-medium"
+          className="w-full py-4 rounded-2xl bg-[var(--fill)] font-medium"
         >
           Zurück zur Auswahl
         </button>

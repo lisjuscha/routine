@@ -24,7 +24,7 @@ export function BreathingPage({ onStart, onAkut }: BreathingPageProps) {
           <h1 className="text-2xl font-bold">Atmen</h1>
           <button
             onClick={onAkut}
-            className="text-xs font-semibold text-[#B58863] bg-[#B58863]/15 rounded-full px-3 py-1"
+            className="text-xs font-semibold text-[var(--accent-text)] bg-[#B58863]/15 rounded-full px-3 py-1"
           >
             Akut
           </button>
@@ -53,15 +53,15 @@ export function BreathingPage({ onStart, onAkut }: BreathingPageProps) {
           <button
             key={program.id}
             onClick={() => onStart(program)}
-            className="w-full bg-[#3D4D55] dark:bg-[#3D4D55] rounded-2xl p-4 text-left flex items-center justify-between"
+            className="w-full bg-[var(--surface)] dark:bg-[var(--surface)] rounded-2xl p-4 text-left flex items-center justify-between"
           >
             <div>
               <p className="text-base font-semibold">{program.name}</p>
               {program.description && (
-                <p className="text-sm text-[#A79E9C] mt-0.5">{program.description}</p>
+                <p className="text-sm text-[var(--muted)] mt-0.5">{program.description}</p>
               )}
             </div>
-            <div className="flex items-center gap-1 text-sm text-[#A79E9C] shrink-0 ml-4">
+            <div className="flex items-center gap-1 text-sm text-[var(--muted)] shrink-0 ml-4">
               <Clock size={14} />
               <span>{formatDuration(program.totalDurationSec)}</span>
             </div>

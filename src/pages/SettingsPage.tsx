@@ -8,7 +8,7 @@ interface SettingsPageProps {
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between py-3 border-b border-white/10 dark:border-white/5 gap-3">
+    <div className="flex items-center justify-between py-3 border-b border-[var(--border)] dark:border-[var(--border)] gap-3">
       <span className="text-sm min-w-0">{label}</span>
       <div className="shrink-0">{children}</div>
     </div>
@@ -21,11 +21,11 @@ function Toggle({ value, onChange }: { value: boolean; onChange: (v: boolean) =>
       role="switch"
       aria-checked={value}
       onClick={() => onChange(!value)}
-      className={`relative flex-none rounded-full transition-colors duration-200 ${value ? 'bg-[#B58863]' : 'bg-[#3D4D55] dark:bg-[#3D4D55]'}`}
+      className={`relative flex-none rounded-full transition-colors duration-200 ${value ? 'bg-[#B58863]' : 'bg-[var(--border)]'}`}
       style={{ width: 51, height: 31 }}
     >
       <span
-        className="absolute bg-[#D3C3B9] rounded-full shadow-md transition-transform duration-200"
+        className="absolute bg-white rounded-full shadow-md transition-transform duration-200"
         style={{
           top: 2,
           left: 2,
@@ -57,14 +57,14 @@ function NumberInput({
     <div className="flex items-center gap-2">
       <button
         onClick={() => onChange(Math.max(min, value - step))}
-        className="w-8 h-8 rounded-full bg-white/10 dark:bg-white/10 flex items-center justify-center text-lg"
+        className="w-8 h-8 rounded-full bg-[var(--fill)] dark:bg-[var(--fill)] flex items-center justify-center text-lg"
       >
         −
       </button>
       <span className="text-sm tabular-nums w-14 text-center">{value} {unit}</span>
       <button
         onClick={() => onChange(Math.min(max, value + step))}
-        className="w-8 h-8 rounded-full bg-white/10 dark:bg-white/10 flex items-center justify-center text-lg"
+        className="w-8 h-8 rounded-full bg-[var(--fill)] dark:bg-[var(--fill)] flex items-center justify-center text-lg"
       >
         +
       </button>
@@ -74,7 +74,7 @@ function NumberInput({
 
 function SectionHeader({ title }: { title: string }) {
   return (
-    <p className="text-xs font-semibold text-[#A79E9C] uppercase tracking-wide pt-5 pb-1">{title}</p>
+    <p className="text-xs font-semibold text-[var(--muted)] uppercase tracking-wide pt-5 pb-1">{title}</p>
   )
 }
 
@@ -86,7 +86,7 @@ export function SettingsPage({ settings, onUpdate }: SettingsPageProps) {
   return (
     <div className="flex flex-col overflow-x-hidden">
       <div
-        className="sticky top-0 z-10 bg-[#10232A] dark:bg-[#10232A] px-4 pb-2"
+        className="sticky top-0 z-10 bg-[var(--bg)] dark:bg-[var(--bg)] px-4 pb-2"
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
         <h1 className="text-2xl font-bold pt-2">Einstellungen</h1>
