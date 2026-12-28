@@ -22,8 +22,13 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        run: npm test
       - run: npm run generate-icons
-      - run: npm run build
+      - name: Build (type-check + bundle)
+        run: npm run build
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:
