@@ -1,8 +1,9 @@
-import { useEffect, useRef, useCallback, useMemo } from 'react'
+import { useEffect, useCallback, useMemo } from 'react'
 import { Pause, Play, X } from 'lucide-react'
 import { TimerRing } from '../components/TimerRing'
 import { BreathCircle } from '../components/BreathCircle'
 import { useRoutineTimer } from '../hooks/useRoutineTimer'
+import { useWakeLock } from '../hooks/useWakeLock'
 import type { BreathPhase, BreathProgram, AppSettings } from '../types'
 import { buildBreathPhases } from '../utils/breathPhases'
 
@@ -24,7 +25,6 @@ const PHASE_COLORS: Record<string, string> = {
 }
 
 export function BreathingTimerScreen({ program, settings, onDone, onAbort }: BreathingTimerScreenProps) {
-  const wakeLockRef = useRef<WakeLockSentinel | null>(null)
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const phases: BreathPhase[] = useMemo(
     () => buildBreathPhases(program.id, settings),
@@ -32,19 +32,13 @@ export function BreathingTimerScreen({ program, settings, onDone, onAbort }: Bre
   )
 
   const handleComplete = useCallback(() => {
-    wakeLockRef.current?.release()
     onDone()
   }, [onDone])
 
   const [timerState, controls] = useRoutineTimer(phases, handleComplete)
 
-  useEffect(() => {
-    if (!settings.wakeLockEnabled) return
-    navigator.wakeLock?.request('screen')
-      .then(lock => { wakeLockRef.current = lock })
-      .catch(() => { /* not supported */ })
-    return () => { wakeLockRef.current?.release() }
-  }, [settings.wakeLockEnabled])
+  // Keep the screen awake; re-acquired automatically after returning from background.
+  useWakeLock(settings.wakeLockEnabled)
 
   useEffect(() => { controls.start() }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -62,7 +56,7 @@ export function BreathingTimerScreen({ program, settings, onDone, onAbort }: Bre
   const totalStr = `${totalMin}:${String(totalSec).padStart(2, '0')}`
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-[#000000]" style={{ paddingTop: 'var(--safe-top)' }}>
+    <div className="fixed inset-0 z-50 flex flex-col bg-[#000000]" style={{ paddingTop: 'var(--safe-top)', paddingBottom: 'var(--safe-bottom)' }}>
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3">
         <div>

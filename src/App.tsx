@@ -7,6 +7,7 @@ import { BreathingTimerScreen } from './pages/BreathingTimerScreen'
 import { SettingsPage } from './pages/SettingsPage'
 import { useAppData } from './hooks/useAppData'
 import { buildStretchingPhases } from './utils/stretchingPhases'
+import { unlockAudio } from './utils/audio'
 import { BREATH_PROGRAMS } from './data/breathPrograms'
 import type { AppTab, Exercise, StretchDuration, StretchPhase, BreathProgram } from './types'
 
@@ -30,6 +31,8 @@ export default function App() {
   }
 
   const handleStartStretching = useCallback((selected: Exercise[], duration: StretchDuration) => {
+    // Unlock audio inside the user gesture so iOS allows the phase cues to play.
+    if (data.settings.soundEnabled) unlockAudio()
     const phases = buildStretchingPhases(selected, duration, data.settings)
     setOverlay({ kind: 'stretch-timer', phases, exerciseCount: selected.length })
   }, [data.settings])

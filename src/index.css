@@ -34,6 +34,15 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Prevent double-tap zoom / 300ms delay on controls (not on text/inputs). */
+button,
+[role="button"],
+a,
+label,
+summary {
+  touch-action: manipulation;
+}
+
 input, select, textarea {
   font-size: 16px;
 }
