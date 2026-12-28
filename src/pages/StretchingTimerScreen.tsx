@@ -2,6 +2,8 @@ import { useEffect, useRef, useCallback } from 'react'
 import { ChevronLeft, SkipForward, Pause, Play, X } from 'lucide-react'
 import { TimerRing } from '../components/TimerRing'
 import { useRoutineTimer } from '../hooks/useRoutineTimer'
+import { useWakeLock } from '../hooks/useWakeLock'
+import { playBeep } from '../utils/audio'
 import type { StretchPhase, AppSettings } from '../types'
 
 interface StretchingTimerScreenProps {
@@ -11,51 +13,22 @@ interface StretchingTimerScreenProps {
   onAbort: () => void
 }
 
-function playSound(type: 'phase' | 'tick', enabled: boolean) {
-  if (!enabled) return
-  try {
-    const ctx = new AudioContext()
-    const osc = ctx.createOscillator()
-    const gain = ctx.createGain()
-    osc.connect(gain)
-    gain.connect(ctx.destination)
-    osc.type = 'sine'
-    if (type === 'phase') {
-      osc.frequency.setValueAtTime(880, ctx.currentTime)
-      gain.gain.setValueAtTime(0, ctx.currentTime)
-      gain.gain.linearRampToValueAtTime(0.15, ctx.currentTime + 0.01)
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25)
-      osc.start()
-      osc.stop(ctx.currentTime + 0.25)
-    } else {
-      osc.frequency.setValueAtTime(660, ctx.currentTime)
-      gain.gain.setValueAtTime(0, ctx.currentTime)
-      gain.gain.linearRampToValueAtTime(0.08, ctx.currentTime + 0.005)
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06)
-      osc.start()
-      osc.stop(ctx.currentTime + 0.06)
-    }
-  } catch { /* AudioContext not available */ }
-}
-
 function vibrate(enabled: boolean) {
   if (enabled && navigator.vibrate) navigator.vibrate(40)
 }
 
 export function StretchingTimerScreen({ phases, settings, onDone, onAbort }: StretchingTimerScreenProps) {
-  const wakeLockRef = useRef<WakeLockSentinel | null>(null)
   const prevPhaseIndexRef = useRef(-1)
   const prevRemainingSecRef = useRef(-1)
   const startTimeRef = useRef(performance.now())
 
   const handleComplete = useCallback(() => {
     const totalSec = Math.round((performance.now() - startTimeRef.current) / 1000)
-    wakeLockRef.current?.release()
     onDone(totalSec)
   }, [onDone])
 
   const handlePhaseChange = useCallback((_newIndex: number) => {
-    playSound('phase', settings.soundEnabled)
+    if (settings.soundEnabled) playBeep('phase')
     vibrate(settings.vibrationEnabled)
     if (settings.voiceAnnouncementEnabled) {
       const phase = phases[_newIndex]
@@ -69,14 +42,8 @@ export function StretchingTimerScreen({ phases, settings, onDone, onAbort }: Str
 
   const [timerState, controls] = useRoutineTimer(phases, handleComplete, handlePhaseChange)
 
-  // Acquire wake lock
-  useEffect(() => {
-    if (!settings.wakeLockEnabled) return
-    navigator.wakeLock?.request('screen')
-      .then(lock => { wakeLockRef.current = lock })
-      .catch(() => { /* not supported */ })
-    return () => { wakeLockRef.current?.release() }
-  }, [settings.wakeLockEnabled])
+  // Keep the screen awake; re-acquired automatically after returning from background.
+  useWakeLock(settings.wakeLockEnabled)
 
   // Auto-start on mount
   useEffect(() => { controls.start() }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -91,7 +58,7 @@ export function StretchingTimerScreen({ phases, settings, onDone, onAbort }: Str
       remainingSec > 0 &&
       remainingSec !== prevRemainingSecRef.current
     ) {
-      playSound('tick', settings.soundEnabled)
+      if (settings.soundEnabled) playBeep('tick')
     }
     prevRemainingSecRef.current = remainingSec
     prevPhaseIndexRef.current = timerState.phaseIndex
@@ -122,7 +89,7 @@ export function StretchingTimerScreen({ phases, settings, onDone, onAbort }: Str
   const exerciseProgress = `Übung ${phase.exerciseIndex} von ${phase.totalExercises}`
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-[#000000]" style={{ paddingTop: 'var(--safe-top)' }}>
+    <div className="fixed inset-0 z-50 flex flex-col bg-[#000000]" style={{ paddingTop: 'var(--safe-top)', paddingBottom: 'var(--safe-bottom)' }}>
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3">
         <button
