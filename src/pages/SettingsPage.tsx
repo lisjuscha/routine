@@ -57,14 +57,14 @@ function NumberInput({
     <div className="flex items-center gap-2">
       <button
         onClick={() => onChange(Math.max(min, value - step))}
-        className="w-8 h-8 rounded-full bg-[var(--fill)] dark:bg-[var(--fill)] flex items-center justify-center text-lg"
+        className="w-11 h-11 rounded-full bg-[var(--fill)] dark:bg-[var(--fill)] flex items-center justify-center text-lg"
       >
         −
       </button>
       <span className="text-sm tabular-nums w-14 text-center">{value} {unit}</span>
       <button
         onClick={() => onChange(Math.min(max, value + step))}
-        className="w-8 h-8 rounded-full bg-[var(--fill)] dark:bg-[var(--fill)] flex items-center justify-center text-lg"
+        className="w-11 h-11 rounded-full bg-[var(--fill)] dark:bg-[var(--fill)] flex items-center justify-center text-lg"
       >
         +
       </button>

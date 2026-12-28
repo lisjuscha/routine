@@ -294,6 +294,7 @@ export function StretchingPage({
         <div className="fixed inset-0 z-50 flex items-end bg-black/60" onClick={() => setEditExercise(null)}>
           <div
             className="w-full bg-[var(--surface)] rounded-t-2xl p-6 pb-10 space-y-4"
+            style={{ paddingBottom: 'calc(2.5rem + env(safe-area-inset-bottom))' }}
             onClick={e => e.stopPropagation()}
           >
             <h2 className="text-lg font-bold">
@@ -348,6 +349,7 @@ export function StretchingPage({
         <div className="fixed inset-0 z-50 flex items-end bg-black/60" onClick={() => setShowSavePreset(false)}>
           <div
             className="w-full bg-[var(--surface)] rounded-t-2xl p-6 pb-10 space-y-4"
+            style={{ paddingBottom: 'calc(2.5rem + env(safe-area-inset-bottom))' }}
             onClick={e => e.stopPropagation()}
           >
             <h2 className="text-lg font-bold">Preset speichern</h2>
