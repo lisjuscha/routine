@@ -73,3 +73,18 @@ npm test
 Tests prüfen die beiden puren Phasen-Funktionen:
 - Stretching: Seitenwechsel, Pausen, Gesamtdauer
 - Atmen: Programmdauer stimmt exakt, Phasenreihenfolge bei „Akut" und „Komplett"
+
+## Architektur
+
+**Ordnerstruktur** (`src/`)
+- `pages/` — Stretching, StretchingTimerScreen, Breathing, BreathingTimerScreen, Settings
+- `components/` — BottomNav, TimerRing, BreathCircle
+- `hooks/` — `useRoutineTimer` (timestamp-basiert), `useWakeLock`, `useAppData`
+- `utils/` — `stretchingPhases`, `breathPhases` (Phasen-Builder), `audio`
+- `data/` — exercises, breathPrograms
+
+**Datenfluss:** React-Pages ⇄ `useAppData` ⇄ IndexedDB. Der Timer rechnet zeitstempelbasiert und bleibt dadurch nach gesperrtem Bildschirm / Hintergrund korrekt.
+
+**Datenbank:** IndexedDB `routine`, Version 4 (additive Upgrades). Stores: `exercises`, `presets`, `settings`.
+
+**Backup-Format:** unverschlüsselte JSON-Datei (`version: 1`) mit `exercises`, `presets`, `settings`.
